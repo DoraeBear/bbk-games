@@ -2,11 +2,11 @@ name: Sync upstream
 
 on:
   schedule:
-    - cron: '0 18 * * *'   # 每天 UTC 18:00 = 北京次日 02:00，可改
-  workflow_dispatch:        # 支持手动点一下同步
+    - cron: '0 18 * * *'   # UTC 18:00 = 北京次日 02:00
+  workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: write          # 必需，否则 push 回 fork 会 403
 
 jobs:
   sync:
@@ -16,10 +16,13 @@ jobs:
         with:
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
+          ref: main        # 你 fork 的生产分支；若是 master 就改掉
 
-      - name: Add upstream & merge
+      - name: Sync upstream
         run: |
-          git remote add upstream https://github.com/原作者/原仓库.git
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add upstream https://github.com/iuxt/bbk-games.git
           git fetch upstream
           git checkout main
           git merge upstream/main --no-edit
