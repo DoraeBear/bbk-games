@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/js/about.js",
+      "destination": "/",
+      "statusCode": 302
+    }
+  ]
+}
